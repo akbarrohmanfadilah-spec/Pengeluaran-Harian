@@ -1,5 +1,6 @@
 from datetime import datetime
 
+
 class DataTidakValidError(Exception):
     """Exception buatan sendiri: dimunculkan saat data tidak valid."""
 
@@ -33,6 +34,15 @@ def validasi_tanggal(nilai):
     return str(nilai)
 
 
+def validasi_bulan(nilai):
+    try:
+        waktu = datetime.strptime(str(nilai), "%Y-%m")
+    except ValueError:
+        # raise: format bulan salah
+        raise DataTidakValidError(f"Bulan harus berformat YYYY-MM, diterima: {nilai!r}")
+    return f"{waktu.year:04d}-{waktu.month:02d}"
+
+
 def validasi_record(**data):
     for field in ("tanggal", "kategori", "keterangan", "jumlah"):
         if field not in data:
@@ -46,10 +56,9 @@ def validasi_record(**data):
 
 
 if __name__ == "__main__":
-    print(validasi_record(tanggal="2026-10-01", kategori="makanan",
-                          keterangan="Nasi goreng", jumlah="15000"))
-    for kasus in ({"tanggal": "2026-10-01", "kategori": "", "keterangan": "x", "jumlah": 1},
-                  {"tanggal": "2026-10-01", "kategori": "Makanan", "keterangan": "x", "jumlah": -5}):
+    # Pengujian lokal modul validasi (dijalankan: python validasi.py)
+    print(validasi_record(tanggal="2026-10-01", kategori="makanan", keterangan="Nasi goreng", jumlah="15000"))
+    for kasus in ({"tanggal": "2026-10-01", "kategori": "", "keterangan": "x", "jumlah": 1}, {"tanggal": "2026-10-01", "kategori": "Makanan", "keterangan": "x", "jumlah": -5}):
         try:
             validasi_record(**kasus)
         except DataTidakValidError as err:

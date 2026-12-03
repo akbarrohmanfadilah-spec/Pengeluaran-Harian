@@ -17,8 +17,8 @@ def tambah_data(path, pengeluaran):
         file.write(pengeluaran.ke_baris() + "\n")
 
 
-def baca_data(path):
-    daftar = []
+def baca_data_dengan_laporan(path):
+    daftar, pesan = [], []
     try:
         with open(path, "r", encoding="utf-8") as file:
             for nomor, baris in enumerate(file, start=1):  # pembacaan iteratif
@@ -27,9 +27,16 @@ def baca_data(path):
                 try:
                     daftar.append(Pengeluaran.dari_baris(baris))
                 except DataTidakValidError as err:
-                    print(f"Peringatan: baris {nomor} dilewati ({err})")
+                    pesan.append(f"Peringatan: baris {nomor} dilewati ({err})")
     except FileNotFoundError:
-        print(f"Error: file data '{path}' belum ada. Buat dulu file datanya.")
+        pesan.append(f"Error: file data '{path}' belum ada. Buat dulu file datanya.")
+    return daftar, pesan
+
+
+def baca_data(path):
+    daftar, pesan = baca_data_dengan_laporan(path)
+    for teks in pesan:
+        print(teks)
     return daftar
 
 

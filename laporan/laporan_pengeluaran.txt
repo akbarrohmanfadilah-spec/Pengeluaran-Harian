@@ -1,18 +1,24 @@
 LAPORAN PENGELUARAN HARIAN
 ========================================
-Jumlah catatan       : 9
-Total pengeluaran    : Rp282.000
-Rata-rata per hari   : Rp47.000
+Jumlah catatan       : 10
+Total pengeluaran    : Rp332.000
+Rata-rata per hari   : Rp47.429
 ----------------------------------------
 Rekap per kategori:
-  Hiburan   :    Rp105.000 (37.2%)
-  Transport :     Rp62.000 (22.0%)
-  Belanja   :     Rp62.000 (22.0%)
-  Makanan   :     Rp35.000 (12.4%)
-  Minuman   :     Rp18.000 (6.4%)
+  Hiburan   :    Rp105.000 (31.6%)
+  Transport :     Rp62.000 (18.7%)
+  Belanja   :     Rp62.000 (18.7%)
+  Top Up    :     Rp50.000 (15.1%)
+  Makanan   :     Rp35.000 (10.5%)
+  Minuman   :     Rp18.000 (5.4%)
 Kategori terboros    : Hiburan (Rp105.000)
 ----------------------------------------
 3 pengeluaran terbesar:
   2026-10-11 Langganan musik      Rp55.000
   2026-10-03 Tiket bioskop        Rp50.000
-  2026-10-05 Bensin               Rp40.000
+  2026-12-02 Paket Data           Rp50.000
+----------------------------------------
+Prediksi akhir bulan (Desember 2026):
+  Terpakai sejauh ini : Rp50.000 (hari ke-2 dari 31)
+  Rata-rata per hari  : Rp25.000
+  Perkiraan total     : Rp775.000
